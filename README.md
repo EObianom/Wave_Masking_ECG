@@ -67,7 +67,7 @@ If you use this code or the wave masking methodology in your research, please ci
 ```
 
 ### Third-Party Software Attribution
-Wave delineation in this repository relies on the Python port [`ecgdeli`](https://github.com) (`v1.0.0`), which implements the original MATLAB toolbox:
+Wave delineation in this repository relies on the Python port [`xdandys/ecgdeli-py`]([https://github.com/xdandys/ecgdeli-py]) (`v1.0.0`), which implements the original MATLAB toolbox:
 > Pilia, N., Nagel, C., Lenis, G., Becker, S., Dössel, O., & Loewe, A. (2021). ECGdeli - An open source ECG delineation toolbox for MATLAB. *SoftwareX*, 13, 100639.
 
 ## License
