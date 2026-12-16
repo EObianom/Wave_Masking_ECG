@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+title: "Wave Masking for Electrocardiogram (ECG) Reconstruction"
+message: "If you use this software in your research, please cite our Scientific Reports and Computing in Cardiology papers below."
+type: software
+authors:
+  - family-names: "Obianom"
+    given-names: "Ekenedirichukwu N."
+license: GPL-3.0-or-later
+repository-code: "https://github.com<your-username>/wave-masking-ecg"
+keywords:
+  - ECG
+  - electrocardiogram
+  - wave masking
+  - ECG reconstruction
+  - delineation
+  - ecgdeli
+preferred-citation:
+  type: article
+  title: "Wave masking enhances electrocardiogram reconstruction with linear regression"
+  authors:
+    - family-names: "Obianom"
+      given-names: "Ekenedirichukwu N."
+    - family-names: "Qaqos"
+      given-names: "Noor"
+    - family-names: "Abdullahi"
+      given-names: "Shamsu Idris"
+    - family-names: "Ng"
+      given-names: "G. André"
+    - family-names: "Li"
+      given-names: "Xin"
+  journal: "Scientific Reports"
+  volume: 15
+  issue: 1
+  start: 43158
+  year: 2025
+  doi: "10.1038/s41598-025-27196-2"
+references:
+  - type: conference-paper
+    title: "Wave Masking: Effect of Padding Techniques on the Reconstruction of Electrocardiogram"
+    authors:
+      - family-names: "Obianom"
+        given-names: "Ekenedirichukwu N."
+      - family-names: "Qaqos"
+        given-names: "Noor"
+      - family-names: "Jasim"
+        given-names: "Abdulhamed M."
+      - family-names: "Abdullahi"
+        given-names: "Shamsu Idris"
+      - family-names: "Feng"
+        given-names: "Fan"
+      - family-names: "Ng"
+        given-names: "G. André"
+      - family-names: "Li"
+        given-names: "Xin"
+    collection-title: "2025 Computing in Cardiology (CinC)"
+    volume: 52
+    year: 2025
+    doi: "10.22489/CinC.2025.145"
