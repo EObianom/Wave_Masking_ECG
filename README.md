@@ -3,10 +3,10 @@
 Official Python implementation of the **Wave Masking (WM)** preprocessing and linear regression framework for 12-lead ECG reconstruction, accompanying the following publications:
 
 1. **Journal Paper (*Scientific Reports*, 2025):**  
-   Obianom, E. N., Qaqos, N., Abdullahi, S. I., Ng, G. A., & Li, X. (2025). *Wave masking enhances electrocardiogram reconstruction with linear regression*. Scientific Reports, 15, 43158. https://doi.org
+   Obianom, E. N., Qaqos, N., Abdullahi, S. I., Ng, G. A., & Li, X. (2025). *Wave masking enhances electrocardiogram reconstruction with linear regression*. Scientific Reports, 15, 43158. https://doi.org/10.1038/s41598-025-27196-2
 
 2. **Conference Paper (*Computing in Cardiology*, 2025):**  
-   Obianom, E. N., Qaqos, N., Jasim, A. M., Abdullahi, S. I., Feng, F., Ng, G. A., & Li, X. (2025). *Wave Masking: Effect of Padding Techniques on the Reconstruction of Electrocardiogram*. Computing in Cardiology (CinC 2025), 52. https://doi.org
+   Obianom, E. N., Qaqos, N., Jasim, A. M., Abdullahi, S. I., Feng, F., Ng, G. A., & Li, X. (2025). *Wave Masking: Effect of Padding Techniques on the Reconstruction of Electrocardiogram*. Computing in Cardiology (CinC 2025), 52. https://doi.org/10.22489/CinC.2025.145
 
 *(Foundational pilot work on the PTB database also appeared in Computing in Cardiology 2024: "The Potential of Wave Masking in 12-Lead Electrocardiogram Reconstruction".)*
 
