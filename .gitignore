@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# My exclusions
+data/raw/
+data/processed/
+*.h5
+*.hdf5
+*.mat
+*.npy
+*.npz
+outputs/
+results/
