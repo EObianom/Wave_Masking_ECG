@@ -232,3 +232,7 @@ data/processed/
 *.npz
 outputs/
 results/
+
+# Allow small test samples in data/sample/ (or data/samples/)
+!data/sample/*.h5
+!data/samples/*.h5
