@@ -12,6 +12,21 @@ def load_hdf5(file_path):
         ecg = np.asarray(f["ecg"])
     return ecg
 
+# %% Function to filter ECG
+def filter_ecg(ecg, fs=500, low=1, high=40, notch_freq=60, notch_width=1):
+    """
+    Filter a (samples, 12) ECG the way the legacy MATLAB pipeline did:
+    ECG_High_Low_Filter(ecg, Fs, 1, 40) then Notch_Filter(ecg, Fs, 60, 1).
+    Returns the filtered ECG, same shape.
+    """
+    ecg = np.asarray(ecg)
+    if ecg.ndim != 2 or ecg.shape[1] != 12:
+        raise ValueError(f"expected (samples, 12), got {ecg.shape}")
+
+    filtered = ecgdeli.bandpass_filter(ecg, fs, low=low, high=high)
+    filtered = ecgdeli.notch_filter(filtered, fs, freq=notch_freq, width=notch_width)
+    return filtered
+
 # %% Function to extract baseline and FPT from ECG
 def extract_baseline_fpt(ecg, fs=500, input_leads=(0, 1, 8)):
     """
@@ -46,7 +61,8 @@ def main():
 
     for file_path in files:
         ecg = load_hdf5(file_path)
-        result = extract_baseline_fpt(ecg)
+        ecg_filtered = filter_ecg(ecg)
+        result = extract_baseline_fpt(ecg_filtered)
         print(file_path.name,
                 "ecg", result["ecg"].shape,
                 "baseline", result["baseline"].shape,
