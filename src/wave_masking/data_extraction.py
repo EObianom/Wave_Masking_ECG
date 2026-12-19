@@ -5,6 +5,13 @@ HOW TO USE
 -----------
 This module loads 12-lead ECG records from HDF5 files and extracts
 the baseline and fiducial points (FPT) needed for wave masking.
+How the HDF5 file should be saved:
+    - one dataset named "ecg"
+    - shape (5000, 12): 5000 samples, 12 leads
+    - lead order I, II, III, aVR, aVL, aVF, V1-V6
+    - sampled at 500 Hz, values in mV
+    - longer signals are trimmed to 5000 with a warning,
+        shorter signals raise an error
 
 Functions:
     load_hdf5(file_path)
@@ -55,9 +62,44 @@ from ecgdeli.core.filtering.ecg_baseline_removal import ecg_baseline_removal
 
 # %% Function to load HDF5 file
 def load_hdf5(file_path):
-    """Load an HDF5 file and return its ECG as a NumPy array."""
+    """
+    Load an HDF5 file and return its ECG as a NumPy array (5000 x 12).
+
+    The file must be saved with a single dataset named "ecg",
+    shape (samples, 12), one column per lead in the order
+    I, II, III, aVR, aVL, aVF, V1, V2, V3, V4, V5, V6,
+    sampled at 500 Hz (5000 samples = 10 seconds).
+
+    Raises ValueError if the file is not saved this way.
+    If the signal is longer than 5000 samples, it is trimmed
+    to the first 5000 and a warning is printed.
+    """
+    file_path = Path(file_path)
+    if not file_path.is_file():
+        raise FileNotFoundError(f"No such file: {file_path}")
+
     with h5py.File(file_path, "r") as f:
+        if "ecg" not in f:
+            raise ValueError(
+                f"{file_path.name}: no dataset named 'ecg', "
+                f"found {list(f.keys())}"
+            )
         ecg = np.asarray(f["ecg"])
+
+    if ecg.ndim != 2 or ecg.shape[1] != 12:
+        raise ValueError(
+            f"{file_path.name}: expected shape (samples, 12), got {ecg.shape}"
+        )
+    if ecg.shape[0] < 5000:
+        raise ValueError(
+            f"{file_path.name}: signal too short, {ecg.shape[0]} samples, "
+            f"need at least 5000 (10 seconds at 500 Hz)"
+        )
+    if ecg.shape[0] > 5000:
+        print(f"Warning: {file_path.name} has {ecg.shape[0]} samples, "
+              f"trimmed to first 5000")
+        ecg = ecg[:5000, :]
+
     return ecg
 
 # %% Function to filter ECG
