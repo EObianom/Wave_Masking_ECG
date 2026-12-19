@@ -60,7 +60,7 @@ def parse_args() -> argparse.Namespace:
         help="Three distinct source lead indices (default: 0 1 8).",
     )
     parser.add_argument("--batch-size", type=int, default=50)
-    parser.add_argument("--epochs", type=int, default=1)
+    parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument("--max-iter-per-batch", type=int, default=1)
     parser.add_argument("--eta0", type=float, default=0.01)
     parser.add_argument("--seed", type=int, default=17)
