@@ -1,3 +1,51 @@
+"""
+@author: Dr. Ekenedirichukwu Obianom
+
+HOW TO USE
+-----------
+This module loads 12-lead ECG records from HDF5 files and extracts
+the baseline and fiducial points (FPT) needed for wave masking.
+
+Functions:
+    load_hdf5(file_path)
+        Load an HDF5 file and return its ECG as a NumPy array
+        (5000 samples x 12 leads). The file must contain a
+        dataset named "ecg".
+
+    filter_ecg(ecg, fs=500, low=1, high=40, notch_freq=60, notch_width=1)
+        Filter a raw (samples x 12) ECG: bandpass 1-40 Hz, then
+        60 Hz notch, as in the original MATLAB pipeline.
+        Only use on raw signals - the demo files in data/previous
+        are already filtered, filtering them again double-filters.
+
+    extract_baseline_fpt(ecg, fs=500, input_leads=(0, 1, 8))
+        Isoline-correct the ECG, then extract baseline and FPT
+        for leads I, II, V3 (columns 0, 1, 8).
+        Returns a dictionary:
+            "ecg"      - isoline-corrected ECG (5000 x 12)
+            "baseline" - baseline for I, II, V3 (5000 x 3)
+            "fpt"      - fiducial points (beats x 13), MATLAB layout:
+                column 0: P onset     column 7: QRS offset
+                column 2: P offset    column 9: T onset
+                column 3: QRS onset   column 11: T offset
+
+sample code:
+------------
+    ecg = load_hdf5("data/previous/84.h5")
+    result = extract_baseline_fpt(ecg)
+
+    # for a raw, unfiltered signal, filter first:
+    # ecg = filter_ecg(ecg)
+    # result = extract_baseline_fpt(ecg)
+
+    # then hand over to signal_alter.Reform, slicing the input leads:
+    # template = Reform(ECG=result["ecg"][:, [0, 1, 8]],
+    #                   FPT=result["fpt"], baseline=result["baseline"])
+
+Running this file directly processes every .h5 file in
+data/previous and prints the shape of each output.
+"""
+
 # %% Load libraries
 from pathlib import Path
 import h5py
