@@ -8,6 +8,8 @@ def train_model(
         inputs: list[int],
         outputs: list[int],
         column_size: int,
+        extract_reform_ecg,
+        data_path: str,
         n_batches: int,
         batch_size: int,
         max_iter_per_batch: int,
@@ -29,7 +31,7 @@ def train_model(
                 patient = i * batch_size + j
                 if patient > len(train_set) - 1:
                     break
-                ecg = extract_reform_ecg(patient, train_set, path, reform = reform_mode)
+                ecg = extract_reform_ecg(patient, train_set, data_path, reform = reform_mode)
                 dataset = np.vstack((dataset, ecg))
             
             # Divide batch into x and y       
@@ -41,4 +43,6 @@ def train_model(
                 regressor.partial_fit(x_batch, y_batch)
                 print(f'Fitting iteration {k + 1}/{max_iter_per_batch} of batch {i + 1}/{n_batches} of epoch {epoch + 1}/{epochs} done.')
 
-    return regressor
+    coefficients = np.vstack([est.coef_ for est in regressor.estimators_])
+    intercepts = np.array([est.intercept_[0] for est in regressor.estimators_])
+    return coefficients, intercepts
