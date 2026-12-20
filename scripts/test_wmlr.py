@@ -1,0 +1,55 @@
+# %% Load libraries
+import pandas as pd
+import numpy as np
+import random
+import re
+from pathlib import Path
+from model.testing import test_from_files
+
+
+# %% Declare variables
+# Define dataset path and output directory
+REPO_ROOT = Path(__file__).resolve().parents[1] if "__file__" in globals() else Path.cwd()
+output_dir = REPO_ROOT / "outputs"
+output_dir.mkdir(parents=True, exist_ok=True)
+input_dir = REPO_ROOT / "data" / "previous"
+reform_mode = 'sigmoid'
+test_start = 0.8
+test_finish = 1.0
+
+
+# %% Load dataset
+files = [entry.name for entry in input_dir.iterdir()]
+files.sort(key=lambda x: int(re.match(r'(\d+)', x).group(1)))
+
+# Randomly shuffle the files for training and testing
+indexes = list(range(len(files)))
+random.shuffle(indexes)
+
+# Separate the shuffled indexes into training and testing sets
+test_set = [files[i] for i in indexes[int(len(indexes)*test_start):int(len(indexes)*test_finish)]]
+
+
+# %%
+saved = np.load(output_dir / "model_coefficients_for_sigmoid.npz")
+coefficients = saved['coefficients']
+intercepts = saved['intercepts']
+inputs = saved['inputs']
+outputs = saved['outputs']
+
+
+# %% Test model and evaluate results
+results = test_from_files(regressor, test_set, input_dir)
+
+
+# %% Save results to Excel
+# Per-patient results table
+df = pd.DataFrame(results['results'], columns=results['headers'])
+df.insert(0, 'file_name', results['file_names'])
+
+# Averages as a second sheet
+avg = pd.DataFrame([results['averages']], columns=results['headers'])
+
+with pd.ExcelWriter(output_dir / f"Test_results_for_{reform_mode}_wmlr.xlsx") as writer:
+    df.to_excel(writer, sheet_name='per_patient', index=False)
+    avg.to_excel(writer, sheet_name='averages', index=False)

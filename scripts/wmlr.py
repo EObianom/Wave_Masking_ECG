@@ -3,6 +3,8 @@ import math
 from pathlib import Path
 import random
 import re
+import pandas as pd
+import numpy as np
 from model.testing import test_from_files
 from model.training import train_from_files, get_coefficients
 
@@ -25,6 +27,7 @@ test_start = 0.8
 test_finish = 1.0
 
 # declare the required inputs and outputs
+wave_masked_leads = [0, 1, 8]  # Leads I, II, V3
 inputs = [0, 1, 8, 12, 13, 14]  # Leads I, II, V3 and padded leads
 outputs = [6, 7, 9, 10, 11]     # Leads V1, V2, V4, V5, V6
 
@@ -52,11 +55,33 @@ print("Coefficients:", coefficients)
 print("Intercepts:", intercepts)
 
 
-# %% Test model
+# %% Test model and evaluate results
 results = test_from_files(regressor, test_set, input_dir)
 
 
-#%% Evaluate model
+# %% Save results to Excel
+np.savez(
+    output_dir / f"model_coefficients_for_{reform_mode}_wmlr.npz",
+    coefficients=coefficients,                      # 5 x 6
+    intercepts=intercepts,                          # 5
+    inputs=np.array(inputs),                        # [0, 1, 8, 12, 13, 14]
+    outputs=np.array(outputs),                      # [6, 7, 9, 10, 11]
+    wave_masked_leads=np.array(wave_masked_leads),  # [0, 1, 8]
+    reform_mode=reform_mode,
+)
+
+# Per-patient results table
+df = pd.DataFrame(results['results'], columns=results['headers'])
+df.insert(0, 'file_name', results['file_names'])
+
+# Averages as a second sheet
+avg = pd.DataFrame([results['averages']], columns=results['headers'])
+
+with pd.ExcelWriter(output_dir / f"Test_results_for_{reform_mode}_wmlr.xlsx") as writer:
+    df.to_excel(writer, sheet_name='per_patient', index=False)
+    avg.to_excel(writer, sheet_name='averages', index=False)
 
 
-#%% Plot results
+# %% Plot results
+
+ 
