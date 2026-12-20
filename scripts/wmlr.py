@@ -7,6 +7,10 @@ import pandas as pd
 import numpy as np
 from model.testing import test_from_files
 from model.training import train_from_files, get_coefficients
+from wave_masking.data_extraction import load_hdf5, extract_baseline_fpt
+from wave_masking.signal_alter import reform_ecg
+from wave_masking.plotting import plot_reconstruction
+import matplotlib.pyplot as plt
 
 
 # %% Declare variables
@@ -82,6 +86,18 @@ with pd.ExcelWriter(output_dir / f"Test_results_for_{reform_mode}_wmlr.xlsx") as
     avg.to_excel(writer, sheet_name='averages', index=False)
 
 
-# %% Plot results
-plot_reconstruction(y_test, y_pred)
+# %% Plot one of the results
+example_file = test_set[0]
+ecg = load_hdf5(input_dir / example_file)
+result = extract_baseline_fpt(ecg)
+masked = reform_ecg(result, reform_mode=reform_mode)
+
+x_test = masked[:, inputs]
+y_test = masked[:, outputs]
+y_pred = regressor.predict(x_test)
+
+plot_reconstruction(y_test, y_pred, lead=4, start=1000, stop=3000)
+plt.title(f"{example_file} - lead V6, true vs reconstructed")
+plt.show()
  
+# %%
