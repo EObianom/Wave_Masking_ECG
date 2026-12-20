@@ -53,15 +53,16 @@ n_batches = math.ceil(len(train_set) / batch_size)
 
 
 # %% Train model
-regressor = train_from_files(train_set, input_dir, reform_mode=reform_mode, epochs=epochs, batch_size=batch_size,
-                             inputs=inputs, outputs=outputs)
+regressor = train_from_files(train_set, input_dir, reform_mode=reform_mode, epochs=epochs, 
+                             batch_size=batch_size, inputs=inputs, outputs=outputs)
 coefficients, intercepts = get_coefficients(regressor)
 print("Coefficients:", coefficients)
 print("Intercepts:", intercepts)
 
 
 # %% Test model and evaluate results
-results = test_from_files(regressor, test_set, input_dir)
+results = test_from_files(regressor, test_set, input_dir, reform_mode=reform_mode, 
+                          inputs=inputs, outputs=outputs)
 
 
 # %% Save results to Excel
