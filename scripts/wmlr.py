@@ -83,5 +83,5 @@ with pd.ExcelWriter(output_dir / f"Test_results_for_{reform_mode}_wmlr.xlsx") as
 
 
 # %% Plot results
-
+plot_reconstruction(y_test, y_pred)
  
