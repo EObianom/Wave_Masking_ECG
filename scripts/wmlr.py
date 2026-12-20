@@ -11,7 +11,7 @@ from model.training import train_from_files, get_coefficients
 REPO_ROOT = Path(__file__).resolve().parents[1] if "__file__" in globals() else Path.cwd()
 output_dir = REPO_ROOT / "outputs"
 output_dir.mkdir(parents=True, exist_ok=True)
-input_dir = REPO_ROOT / "data" / "sample"
+input_dir = REPO_ROOT / "data" / "previous"
 
 # Define model parameters
 reform_mode = 'sigmoid'
@@ -40,15 +40,19 @@ random.shuffle(indexes)
 test_set = [files[i] for i in indexes[int(len(indexes)*test_start):int(len(indexes)*test_finish)]]
 train_set = [files[i] for i in indexes if files[i] not in set(test_set)]
 
-# Calculate the number of batches for training and testing
+# Calculate the number of mini-batches for training and testing
 n_batches = math.ceil(len(train_set) / batch_size)
+
 
 # %% Train model
 regressor = train_from_files(train_set, input_dir, reform_mode='sigmoid', epochs=2)
 coefficients, intercepts = get_coefficients(regressor)
+print("Coefficients:", coefficients)
+print("Intercepts:", intercepts)
 
 
-#%% Test model
+# %% Test model
+
 
 
 #%% Evaluate model

@@ -60,7 +60,7 @@ class Reform:
                 print('Padding')
             
             signal = self.ECG.copy()
-            lead = Reform.lead_list(signal, lead)
+            lead = lead_list(signal, lead)
             
             # expected columns for the positions of the FPT
             p_start, q_start, t_start = 0, 3, 9
@@ -87,7 +87,7 @@ class Reform:
                 end_idx = min(end_idx, (len(signal) - 2))
                 if end_idx < start_idx:
                     start_idx, end_idx = end_idx, start_idx
-                signal[:, lead] = Reform.sigmoidal_replacement(signal[:, lead], int(start_idx), int(end_idx))
+                signal[:, lead] = sigmoidal_replacement(signal[:, lead], int(start_idx), int(end_idx))
                 
                 if (section == 'TP') and (i == len(self.FPT) - 1):
                     start_idx, end_idx = self.FPT[i, t_start], self.FPT[i, t_end]
@@ -96,7 +96,7 @@ class Reform:
                     if end_idx < start_idx or end_idx > len(signal)-2:
                         end_idx = len(signal) - 2
 
-                    signal[:, lead] = Reform.sigmoidal_replacement(signal[:, lead], int(start_idx), int(end_idx))
+                    signal[:, lead] = sigmoidal_replacement(signal[:, lead], int(start_idx), int(end_idx))
                 
             return signal
     
@@ -117,7 +117,7 @@ class Reform:
         if speech: # let the system tell the progress
             print('Padding')
         
-        lead = Reform.lead_list(self.ECG, lead)
+        lead = lead_list(self.ECG, lead)
         
         # Perform the necessary padding and return the array that was padded
         if section == 'QRST':
