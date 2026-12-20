@@ -39,6 +39,19 @@ outputs = saved['outputs']
 
 
 # %% Test model and evaluate results
+# Rebuild the model from the saved coefficients
+class LinearModel:
+    """The trained model, rebuilt from saved coefficients.
+    predict does the one line: y = x @ coefficients.T + intercepts"""
+    def __init__(self, coefficients, intercepts):
+        self.coefficients = coefficients
+        self.intercepts = intercepts
+
+    def predict(self, x_test):
+        return x_test @ self.coefficients.T + self.intercepts
+
+regressor = LinearModel(coefficients, intercepts)
+
 results = test_from_files(regressor, test_set, input_dir)
 
 
