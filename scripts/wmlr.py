@@ -3,6 +3,7 @@ import math
 from pathlib import Path
 import random
 import re
+from model.training import train_from_files, get_coefficients
 
 
 # %% Declare variables
@@ -43,30 +44,8 @@ train_set = [files[i] for i in indexes if files[i] not in set(test_set)]
 n_batches = math.ceil(len(train_set) / batch_size)
 
 # %% Train model
-# Initialize SGDRegressor for partial fitting (using stochastic gradient descent)
-reg = SGDRegressor(eta0=0.01, random_state=17)
-regressor = MultiOutputRegressor(reg)
-
-for epoch in range(epochs):
-    # Train in mini-batches
-    for i in range(n_batches):
-        # Gather the batch dataset
-        dataset = np.empty(shape = (0,column_size))
-        for j in range(batch_size):
-            patient = i * batch_size + j
-            if patient > len(train_set) - 1:
-                break
-            ecg = extract_reform_ecg(patient, train_set, path, reform = reform_mode)
-            dataset = np.vstack((dataset, ecg))
-        
-        # Divide batch into x and y       
-        x_batch = dataset[:, inputs]
-        y_batch = dataset[:, outputs]
-
-        # Perform partial fitting for each mini-batch
-        for k in range(max_iter_per_batch):
-            regressor.partial_fit(x_batch, y_batch)
-            print(f'Fitting iteration {k + 1}/{max_iter_per_batch} of batch {i + 1}/{n_batches} of epoch {epoch + 1}/{epochs} done.')
+regressor = train_from_files(train_set, input_dir, reform_mode='sigmoid', epochs=2)
+coefficients, intercepts = get_coefficients(regressor)
 
 
 #%% Test model
@@ -76,43 +55,3 @@ for epoch in range(epochs):
 
 
 #%% Plot results
-
-
-## Helper functions
-# extract and reform ecg for a given patient index
-def extract_reform_ecg(
-        file_path: Path,
-        reform: str | None = None,
-        source_leads: list[int] | tuple[int, ...] | None = None,
-        ) -> np.ndarray:
-    """Load an HDF5 ECG record (in mV) and append reform-padded leads."""
-    if reform not in REFORM_METHODS:
-        raise ValueError(f"Unsupported reform method: {reform!r}")
-
-    method_name = REFORM_METHODS[reform]
-
-    with h5py.File(file_path, "r") as f:
-        ecg = np.asarray(f["filtered"]).T
-        baseline = np.asarray(f["baseline"]).T
-        fpt = np.asarray(f["FPT"]).T
-
-    if ecg.ndim != 2:
-        raise ValueError(f"Expected 2D ECG array (samples, leads), got shape {ecg.shape}")
-
-    leads = validate_source_leads(source_leads, num_leads=ecg.shape[1])
-
-    sections = [
-        ("PQRS", [0], None),
-        ("QRST", [1], baseline),
-        ("TP", [2], baseline),
-    ]
-
-    current = ecg[:, leads]
-    for section, lead, section_baseline in sections:
-        reform_kwargs = {"ECG": current, "FPT": fpt}
-        if section_baseline is not None:
-            reform_kwargs["baseline"] = section_baseline
-        template = Reform(**reform_kwargs)
-        current = getattr(template, method_name)(section=section, lead=lead, speech=False)
-
-    return np.hstack((ecg, current))

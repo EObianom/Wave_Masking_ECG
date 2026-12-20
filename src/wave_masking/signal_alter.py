@@ -266,4 +266,40 @@ class Reform:
             raise ValueError('Lead value invalid')
         else:
             return np.array(lead)
-            
+
+def reform_ecg(result, reform_mode='sigmoid', source_leads=(0, 1, 8)):
+    """
+    Apply wave masking to one patient's ECG.
+
+    result      - dict from extract_baseline_fpt:
+                  'ecg' (5000 x 12), 'baseline' (5000 x 3),
+                  'fpt' (beats x 13)
+    reform_mode - 'zero', 'sigmoid' or 'base'
+
+    Returns a 5000 x 15 array: the original 12 leads in
+    columns 0-11, the 3 padded leads (I, II, V3) in
+    columns 12-14.
+    """
+    methods = {
+        'zero': 'zero_pad',
+        'sigmoid': 'sigmoid_pad',
+        'base': 'baseline_pad',
+    }
+    if reform_mode not in methods:
+        raise ValueError('Wrong reform method was chosen !!!')
+
+    ecg = result['ecg']
+    baseline = result['baseline']
+    fpt = result['fpt']
+
+    # Start from the 3 input leads: I, II, V3
+    padded_signal = ecg[:, list(source_leads)]
+
+    # Pad one section per lead, in order
+    sections = [('PQRS', [0]), ('QRST', [1]), ('TP', [2])]
+    for section, lead in sections:
+        template = Reform(ECG=padded_signal, FPT=fpt, baseline=baseline)
+        pad = getattr(template, methods[reform_mode])
+        padded_signal = pad(section=section, lead=lead, speech=False)
+
+    return np.hstack((ecg, padded_signal))
