@@ -10,7 +10,7 @@ Reform is class to be initialised with:
         column 2: P offset
         column 3: Q onset
         column 7: Q offset
-        column 8: T onset
+        column 9: T onset
         column 11: T offset
     baseline - array of doubles with the same shape as ECG:
         (this should be included if baseline padding is required)
@@ -207,65 +207,65 @@ class Reform:
         return signal
     
     
-    ## Supporting functions
-    def sigmoidal_replacement(signal, start_idx, end_idx): # Function to replace a segment with a logistic sigmoidal transition
-        """
-        Replaces the segment of each signal (column-wise) between start_idx and end_idx with a smooth sigmoidal transition.
-        
-        Parameters:
-        signal (np.array): The original signal (can be multidimensional, where columns are individual signals)
-        start_idx (int): The index where replacement should start
-        end_idx (int): The index where replacement should end
-        
-        Returns:
-        np.array: Modified signal with the segment replaced
-        """
-        if signal.ndim == 1: # Ensure dimension of ECG
-            signal = signal.reshape(-1, 1)
-        signal_modified = signal.copy()
-        num_signals = signal.shape[1]  # Number of signals (columns)
-        
-        for i in range(num_signals):
-            # Length of the segment to replace
-            segment_length = end_idx - start_idx + 1
-            
-            # Create an array of evenly spaced points from -6 to 6 for smooth transition
-            x = np.linspace(-6, 6, segment_length)
-            
-            # Apply the logistic sigmoid to create the transition
-            transition = 1 / (1 + np.exp(-x))
-            
-            # Value before the segment (signal at start_idx - 1)
-            y1 = signal[start_idx - 1, i]
-            
-            # Value after the segment (signal at end_idx + 1, i)
-            y2 = signal[end_idx + 1, i]
-            
-            # Replace the segment with a smooth transition between y1 and y2
-            signal_modified[start_idx:end_idx + 1, i] = (y2 - y1) * transition + y1
-        
-        return signal_modified
+## Supporting functions
+def sigmoidal_replacement(signal, start_idx, end_idx): # Function to replace a segment with a logistic sigmoidal transition
+    """
+    Replaces the segment of each signal (column-wise) between start_idx and end_idx with a smooth sigmoidal transition.
     
-    def lead_list(signal, lead):
-        if signal.ndim == 1: # Ensure dimension of ECG
-            signal = signal.reshape(-1, 1)
+    Parameters:
+    signal (np.array): The original signal (can be multidimensional, where columns are individual signals)
+    start_idx (int): The index where replacement should start
+    end_idx (int): The index where replacement should end
+    
+    Returns:
+    np.array: Modified signal with the segment replaced
+    """
+    if signal.ndim == 1: # Ensure dimension of ECG
+        signal = signal.reshape(-1, 1)
+    signal_modified = signal.copy()
+    num_signals = signal.shape[1]  # Number of signals (columns)
+    
+    for i in range(num_signals):
+        # Length of the segment to replace
+        segment_length = end_idx - start_idx + 1
         
-        if lead == None:
-            return np.arange(signal.shape[1])
-        elif not isinstance(lead, list): # if value provided is not a list
-            raise ValueError('Lead value not a list')
-        elif ((len(lead) > signal.shape[1]) or
-              [x for x in lead if not (isinstance(x, int) and not isinstance(x, (list, tuple, set, dict)))]): 
-            # if value provided is more than value expected or not in right format
-            raise ValueError('Lead value invalid')
-        elif [key for key, value in Counter(lead).items() if value > 1]:
-            # if list has duplicate values
-            raise ValueError('Duplicate lead values invalid')
-        elif [item for item in lead if item not in list(range(signal.shape[1] + 1))]:
-            # if value provided is greater than number of columns
-            raise ValueError('Lead value invalid')
-        else:
-            return np.array(lead)
+        # Create an array of evenly spaced points from -6 to 6 for smooth transition
+        x = np.linspace(-6, 6, segment_length)
+        
+        # Apply the logistic sigmoid to create the transition
+        transition = 1 / (1 + np.exp(-x))
+        
+        # Value before the segment (signal at start_idx - 1)
+        y1 = signal[start_idx - 1, i]
+        
+        # Value after the segment (signal at end_idx + 1, i)
+        y2 = signal[end_idx + 1, i]
+        
+        # Replace the segment with a smooth transition between y1 and y2
+        signal_modified[start_idx:end_idx + 1, i] = (y2 - y1) * transition + y1
+    
+    return signal_modified
+
+def lead_list(signal, lead):
+    if signal.ndim == 1: # Ensure dimension of ECG
+        signal = signal.reshape(-1, 1)
+    
+    if lead == None:
+        return np.arange(signal.shape[1])
+    elif not isinstance(lead, list): # if value provided is not a list
+        raise ValueError('Lead value not a list')
+    elif ((len(lead) > signal.shape[1]) or
+            [x for x in lead if not (isinstance(x, int) and not isinstance(x, (list, tuple, set, dict)))]): 
+        # if value provided is more than value expected or not in right format
+        raise ValueError('Lead value invalid')
+    elif [key for key, value in Counter(lead).items() if value > 1]:
+        # if list has duplicate values
+        raise ValueError('Duplicate lead values invalid')
+    elif [item for item in lead if item not in list(range(signal.shape[1] + 1))]:
+        # if value provided is greater than number of columns
+        raise ValueError('Lead value invalid')
+    else:
+        return np.array(lead)
 
 def reform_ecg(result, reform_mode='sigmoid', source_leads=(0, 1, 8)):
     """

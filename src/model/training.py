@@ -65,6 +65,7 @@ def train_model(make_batches, epochs=2, eta0=0.01, seed=17):
 
 # %% The easy way: give it files, it does the rest
 def train_from_files(train_set, input_dir, reform_mode='sigmoid',
+                     source_leads=(0, 1, 8),
                      batch_size=50, epochs=2, eta0=0.01, seed=17,
                      inputs=(0, 1, 8, 12, 13, 14),
                      outputs=(6, 7, 9, 10, 11)):
@@ -96,7 +97,7 @@ def train_from_files(train_set, input_dir, reform_mode='sigmoid',
             for file_name in batch_files:
                 ecg = load_hdf5(input_dir / file_name)
                 result = extract_baseline_fpt(ecg)
-                masked = reform_ecg(result, 'sigmoid', source_leads=(0, 1, 8))  # 5000 x 15
+                masked = reform_ecg(result, reform_mode, source_leads=source_leads)  # 5000 x 15
                 patients.append(masked)
 
             dataset = np.vstack(patients)
