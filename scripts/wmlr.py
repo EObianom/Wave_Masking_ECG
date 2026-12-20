@@ -3,6 +3,7 @@ import math
 from pathlib import Path
 import random
 import re
+from model.testing import test_from_files
 from model.training import train_from_files, get_coefficients
 
 
@@ -52,7 +53,7 @@ print("Intercepts:", intercepts)
 
 
 # %% Test model
-
+results = test_from_files(regressor, test_set, input_dir)
 
 
 #%% Evaluate model
