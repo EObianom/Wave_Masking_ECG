@@ -53,7 +53,8 @@ n_batches = math.ceil(len(train_set) / batch_size)
 
 
 # %% Train model
-regressor = train_from_files(train_set, input_dir, reform_mode='sigmoid', epochs=2)
+regressor = train_from_files(train_set, input_dir, reform_mode=reform_mode, epochs=epochs, batch_size=batch_size,
+                             inputs=inputs, outputs=outputs)
 coefficients, intercepts = get_coefficients(regressor)
 print("Coefficients:", coefficients)
 print("Intercepts:", intercepts)
