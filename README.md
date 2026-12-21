@@ -198,6 +198,7 @@ Python port of the ECGdeli MATLAB toolbox:
 > Pilia, N., Nagel, C., Lenis, G., Becker, S., Dössel, O., & Loewe, A.
 > ECGdeli — An open source ECG delineation toolbox for MATLAB.
 > *SoftwareX*, 13, 100639 (2021).
+> https://doi.org/10.1016/j.softx.2020.100639
 
 ## How to cite
 
@@ -208,6 +209,12 @@ Scientific Reports paper:
 > Wave masking enhances electrocardiogram reconstruction with linear
 > regression. *Scientific Reports* 15, 43158 (2025).
 > https://doi.org/10.1038/s41598-025-27196-2
+
+> Obianom, E. N., Qaqos, N., Jasim, A. M., Abdullahi, S. I., Feng, F.,
+> Ng, G. A., & Li, X. Wave Masking: Effect of Padding Techniques on
+> the Reconstruction of Electrocardiogram.
+> *Computing in Cardiology*, vol. 52, 2025.
+> https://doi.org/10.22489/CinC.2025.145
 
 ```bibtex
 @article{obianom2025wavemasking,
