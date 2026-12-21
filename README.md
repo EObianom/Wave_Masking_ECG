@@ -191,7 +191,8 @@ outputs/            created when you run the scripts
    *Computing in Cardiology*, vol. 52, 2025.
    https://doi.org/10.22489/CinC.2025.145
 
-Wave delineation uses
+The wave delineation in this code deviates slightly from the original
+as it uses
 [`xdandys/ecgdeli-py`](https://github.com/xdandys/ecgdeli-py), the
 Python port of the ECGdeli MATLAB toolbox:
 
