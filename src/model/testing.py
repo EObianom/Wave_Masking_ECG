@@ -73,7 +73,7 @@ from pathlib import Path
 
 import numpy as np
 
-from wave_masking.data_extraction import load_hdf5, extract_baseline_fpt
+from wave_masking.data_extraction import filter_ecg, load_hdf5, extract_baseline_fpt
 from wave_masking.signal_alter import reform_ecg
 from model.analysis import evaluate_lead
 
@@ -197,7 +197,8 @@ def test_from_files(regressor, test_set, input_dir,
     def make_batches():
         for file_name in test_set:
             ecg = load_hdf5(input_dir / file_name)
-            result = extract_baseline_fpt(ecg, input_leads=source_leads)
+            filtered_ecg = filter_ecg(ecg)  # Filter the ECG signal before extracting baseline and FPT
+            result = extract_baseline_fpt(filtered_ecg, input_leads=source_leads)
             masked = reform_ecg(result, reform_mode,
                                 source_leads=source_leads)  # 5000 x 15
             yield file_name, masked[:, inputs], masked[:, outputs]

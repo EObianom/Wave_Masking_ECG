@@ -36,7 +36,7 @@ import numpy as np
 from sklearn.linear_model import SGDRegressor
 from sklearn.multioutput import MultiOutputRegressor
 
-from wave_masking.data_extraction import load_hdf5, extract_baseline_fpt
+from wave_masking.data_extraction import filter_ecg, load_hdf5, extract_baseline_fpt
 from wave_masking.signal_alter import reform_ecg
 
 
@@ -96,7 +96,8 @@ def train_from_files(train_set, input_dir, reform_mode='sigmoid',
             patients = []
             for file_name in batch_files:
                 ecg = load_hdf5(input_dir / file_name)
-                result = extract_baseline_fpt(ecg)
+                filtered_ecg = filter_ecg(ecg)  # Filter the ECG signal before extracting baseline and FPT
+                result = extract_baseline_fpt(filtered_ecg)
                 masked = reform_ecg(result, reform_mode, source_leads=source_leads)  # 5000 x 15
                 patients.append(masked)
 
