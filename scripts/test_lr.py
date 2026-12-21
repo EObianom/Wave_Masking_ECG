@@ -1,3 +1,15 @@
+"""
+@author: Dr. Ekenedirichukwu Obianom
+
+Test a saved model without retraining.
+
+Point model_file at a coefficients .npz saved by
+train_test_lr.py or train_large_lr.py. The method,
+reform_mode and time_step are read from inside the file,
+so the test always matches how the model was trained.
+Results are saved to outputs/.
+"""
+
 # %% Load libraries
 import random
 import re

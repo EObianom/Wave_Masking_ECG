@@ -1,3 +1,15 @@
+"""
+@author: Dr. Ekenedirichukwu Obianom
+
+Train and test one of the linear regression models
+(wmlr, tdlr or wm_tdlr) on the files in data/previous.
+
+Choose the method below. The files are shuffled with a
+fixed seed and split 80/20, so every method is compared
+on the same patients. Coefficients and per-patient test
+results are saved to outputs/, labelled by method.
+"""
+
 # %% Import libraries
 import math
 import random
