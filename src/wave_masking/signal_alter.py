@@ -303,3 +303,59 @@ def reform_ecg(result, reform_mode='sigmoid', source_leads=(0, 1, 8)):
         padded_signal = pad(section=section, lead=lead, speech=False)
 
     return np.hstack((ecg, padded_signal))
+
+
+
+# %% Build time-delay inputs for one patient
+"""
+-----------
+Time-delay preparation for the TD method.
+
+Unlike wave masking, there is no padding. The model input
+for each time point is the recent history of the input
+leads: the previous time_step samples, flattened into one
+row. The output is the target leads at that time point.
+
+Function:
+    time_delay_ecg(ecg, input_leads=(0, 1, 8),
+                   outputs=(6, 7, 9, 10, 11), time_step=100)
+        ecg          - one patient, 5000 x 12, filtered
+        input_leads  - input leads, default I, II, V3
+        outputs      - leads to reconstruct, V1, V2, V4, V5, V6
+        time_step    - how many past samples the model sees
+
+        Returns (x, y):
+            x - (4900, 300)  100 samples x 3 leads, flattened
+            y - (4900, 5)    target leads at each time point
+
+        The first time_step samples have no full history,
+        so they are dropped: 5000 - 100 = 4900 rows.
+
+sample code:
+------------
+    ecg = load_hdf5(file_path)
+    x, y = time_delay_ecg(ecg)
+"""
+
+def time_delay_ecg(ecg, input_leads=(0, 1, 8),
+                   outputs=(6, 7, 9, 10, 11), time_step=100):
+    """
+    Turn one patient's ECG into time-delay training rows.
+    Returns (x, y): x is (samples - time_step, time_step * n_leads),
+    y is (samples - time_step, n_outputs).
+    """
+    input_leads = ecg[:, list(input_leads)]        # 5000 x 3
+    y = ecg[time_step:, list(outputs)]         # 4900 x 5
+
+    # Sliding windows over the source leads, without copying
+    # the signal 100 times: stride tricks give a view, then
+    # reshape to one row per time point.
+    windows = np.lib.stride_tricks.sliding_window_view(
+        input_leads, window_shape=time_step, axis=0)
+    # windows: (4901, 3, 100) - window ending at each sample.
+    # We want the 100 samples BEFORE each output point,
+    # so drop the last window. Transpose to (4900, 100, 3)
+    # so each row flattens sample-by-sample.
+    x = windows[:-1].transpose(0, 2, 1).reshape(len(y), -1)  # 4900 x 300
+
+    return np.ascontiguousarray(x), y

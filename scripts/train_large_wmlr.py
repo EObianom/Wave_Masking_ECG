@@ -9,7 +9,6 @@ from model.training import train_from_zenodo, get_coefficients
 REPO_ROOT = Path(__file__).resolve().parents[1] if "__file__" in globals() else Path.cwd()
 output_dir = REPO_ROOT / "weights"
 output_dir.mkdir(parents=True, exist_ok=True)
-input_dir = REPO_ROOT / "data" / "previous"
 zenodo_dir = Path("D:/PhD Period/Database/code 15%")
 randomised_csv = REPO_ROOT / "data" / "randomised_exams.csv"
 
@@ -33,9 +32,9 @@ regressor = train_from_zenodo(zenodo_dir, randomised_csv,
                               inputs=inputs, outputs=outputs)
 coefficients, intercepts = get_coefficients(regressor)
 
-# %% Save results to Excel
+# %% Save results
 np.savez(
-    output_dir / f"model_coefficients_for_{reform_mode}_wmlr.npz",
+    output_dir / f"model_coefficients_for_{reform_mode}_wmlr_all_data.npz",
     coefficients=coefficients,                      # 5 x 6
     intercepts=intercepts,                          # 5
     inputs=np.array(inputs),                        # [0, 1, 8, 12, 13, 14]
@@ -43,3 +42,5 @@ np.savez(
     wave_masked_leads=np.array(wave_masked_leads),  # [0, 1, 8]
     reform_mode=reform_mode,
 )
+
+# %%
