@@ -58,6 +58,7 @@ from pathlib import Path
 import h5py
 import numpy as np
 import ecgdeli
+from scipy.signal import resample_poly
 from ecgdeli.core.filtering.ecg_baseline_removal import ecg_baseline_removal
 
 # %% Function to load HDF5 file
@@ -140,6 +141,43 @@ def extract_baseline_fpt(ecg, fs=500, input_leads=(0, 1, 8)):
 
     return {"ecg": ecg_isoline, "baseline": baseline, "fpt": fpt}
 
+# %% Load one exam from the Zenodo CODE-15% files
+def load_zenodo_exam(zenodo_dir, trace_file, exam_id):
+    """
+    Load ONE patient's ECG from the Zenodo files.
+
+    zenodo_dir - folder holding exams_part0.hdf5 ... exams_part17.hdf5
+    trace_file - which part file, e.g. 'exams_part3.hdf5'
+                 (the trace_file column of randomised_exams.csv)
+    exam_id    - the exam to extract (the exam_id column)
+
+    Returns a 5000 x 12 NumPy array at 500 Hz, raw (not filtered),
+    in the same format load_hdf5() returns, so filter_ecg() and
+    extract_baseline_fpt() work on it unchanged.
+
+    The Zenodo tracings are 4096 samples at 400 Hz with padding at
+    both ends. As in the original MATLAB: ecg(49:4048, :) keeps the
+    middle 4000 samples, then resample 400 -> 500 Hz gives 5000.
+    Note resample_poly is not numerically identical to MATLAB's
+    resample (slightly different filter) - fine for the public repo,
+    but coefficients will not match MATLAB to the last decimal.
+    """
+    file_path = Path(zenodo_dir) / trace_file
+    if not file_path.is_file():
+        raise FileNotFoundError(f"Zenodo file not found: {file_path}")
+
+    with h5py.File(file_path, "r") as f:
+        exam_ids = np.asarray(f["exam_id"])
+        matches = np.where(exam_ids == exam_id)[0]
+        if len(matches) == 0:
+            raise ValueError(f"exam_id {exam_id} not found in {trace_file}")
+        tracing = np.asarray(f["tracings"][matches[0]])   # 4096 x 12
+
+    ecg = tracing[48:4048, :]                             # remove padding
+    ecg = resample_poly(ecg, up=5, down=4, axis=0)        # 400 -> 500 Hz
+    return ecg                                            # 5000 x 12
+
+
 # %% Main function in the case this script is run directly
 def main():
     # this file lives in src/wave_masking/, so repo root is 2 levels up
@@ -157,6 +195,7 @@ def main():
                 "ecg", result["ecg"].shape,
                 "baseline", result["baseline"].shape,
                 "fpt", result["fpt"].shape)
+
 
 # %% Run the main function if this script is executed directly
 if __name__ == "__main__":

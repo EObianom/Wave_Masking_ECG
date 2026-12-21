@@ -22,11 +22,9 @@ input_dir = REPO_ROOT / "data" / "previous"
 
 # Define model parameters
 reform_mode = 'sigmoid'
-column_size = 15                # 12 for the ECG, 3 for the padded leads
 batch_size = 50                 # Mini-batch size
-epochs = 2#0                    # Maximum number of epochs
-patience = 10                   # Early stopping patience
-max_iter_per_batch = 1#000      # Max iterations during partial_fit per batch
+epochs = 3                      # Maximum number of epochs
+max_iter_per_batch = 1          # Max iterations during partial_fit per batch
 test_start = 0.8
 test_finish = 1.0
 
@@ -61,7 +59,8 @@ print("Intercepts:", intercepts)
 
 
 # %% Test model and evaluate results
-results = test_from_files(regressor, test_set, input_dir, reform_mode=reform_mode, 
+results = test_from_files(regressor, test_set, input_dir, reform_mode=reform_mode,
+                          max_iter_per_batch=max_iter_per_batch, batch_size=batch_size, 
                           inputs=inputs, outputs=outputs)
 
 
