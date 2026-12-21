@@ -18,7 +18,7 @@ from wave_masking.plotting import plot_reconstruction
 REPO_ROOT = Path(__file__).resolve().parents[1] if "__file__" in globals() else Path.cwd()
 output_dir = REPO_ROOT / "outputs"
 output_dir.mkdir(parents=True, exist_ok=True)
-input_dir = REPO_ROOT / "data" / "previous"
+input_dir = REPO_ROOT / "data" / "sample"
 
 # Which saved model to test. The method, reform_mode and
 # time_step are read from inside the file, so the test

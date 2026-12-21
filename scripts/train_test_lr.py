@@ -19,7 +19,7 @@ from wave_masking.plotting import plot_reconstruction
 REPO_ROOT = Path(__file__).resolve().parents[1] if "__file__" in globals() else Path.cwd()
 output_dir = REPO_ROOT / "outputs"
 output_dir.mkdir(parents=True, exist_ok=True)
-input_dir = REPO_ROOT / "data" / "previous"
+input_dir = REPO_ROOT / "data" / "sample"
 
 # Choose the model: 'wmlr', 'tdlr' or 'wm_tdlr'
 method = 'wmlr'
@@ -29,7 +29,7 @@ method = 'wmlr'
 # wm_tdlr work used 'zero'; wmlr used 'sigmoid'.
 reform_mode = 'sigmoid'
 time_step = 100                 # Past samples seen (tdlr, wm_tdlr)
-epochs = 3                      # Maximum number of epochs
+epochs = 2                      # Maximum number of epochs
 max_iter_per_batch = 1          # Max iterations during partial_fit per batch
 test_start = 0.8
 test_finish = 1.0

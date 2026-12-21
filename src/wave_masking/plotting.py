@@ -204,7 +204,7 @@ def plot_method_comparison(y_test, predictions, fs=500, lead=4,
 def main():
     # Plot an ECG signal with masked sections.
     repo_root = Path(__file__).resolve().parents[2]
-    file_path = repo_root / "data" / "previous" / "5500a.h5"
+    file_path = repo_root / "data" / "sample" / "39319.h5"
 
     ecg = load_hdf5(file_path)
     result = extract_baseline_fpt(ecg)
