@@ -24,6 +24,11 @@ segments are padded: `'zero'`, `'sigmoid'` or `'base'` (baseline).
 The original work used `'sigmoid'` for `wmlr` and `'zero'` for
 `wm_tdlr`. `tdlr` does not use `reform_mode`.
 
+It would be important to note that the original research found that tdlr and
+wm_tdlr does not perform significantly better than wmlr analytically. However, wmlr shows a
+better visual reconstruction. That said, all methods have been reproduced in this repository
+for research and analysis purpose and can be used as pleased within the license constraints.
+
 ## Installation
 
 You need Python 3.11 or newer.
@@ -36,8 +41,8 @@ pip install -e .
 
 ## Quick start: the demo sample
 
-`data/sample/` contains 50 patients, one `.h5` file per patient, held
-out from the 10,000 patients used for training. They are there so you
+`data/sample/` contains 50 patients, one `.h5` file per patient, separate from but extracted
+similarly to the 10,000 patients used for training. They are there so you
 can try the code without downloading the full dataset.
 
 Open `scripts/train_test_lr.py`. The variables at the top are the only
@@ -168,7 +173,7 @@ keep those original settings:
 each batch is refitted before moving to the next batch. wmlr has
 only 6 features, so 100 iterations per batch is affordable. tdlr
 and wm_tdlr have 300 and 600 features; at 100 iterations per batch
-they take roughly 50-100x longer to fit than wmlr (on the author's
+they take roughly 50-100x longer to fit than wmlr (on my
 machine, one all-data wmlr run took about 5 hours, while tdlr at
 100 iterations per batch was on course for about 18 hours). The
 original tdlr/wm_tdlr work used 1 iteration per batch, so that is
