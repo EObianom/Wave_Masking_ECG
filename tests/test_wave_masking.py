@@ -1,4 +1,6 @@
 """
+@author: Dr. Ekenedirichukwu Obianom
+
 Tests for the wave-masking repo.
 
 Run from the repo root:
