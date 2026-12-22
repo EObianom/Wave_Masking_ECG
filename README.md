@@ -1,4 +1,5 @@
 # Wave Masking for Electrocardiogram (ECG) Reconstruction
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25537711.svg)](https://doi.org/10.5281/zenodo.25537711)
 
 Python implementation of wave masking and linear regression for
 reconstructing missing precordial ECG leads. From leads **I, II and V3**
@@ -268,6 +269,8 @@ the repository page, which reads [`CITATION.cff`](CITATION.cff).
 
 If you use this code or the trained models, please cite both the
 Scientific Reports paper and the 2025 conference paper.
+
+> Archived on Zenodo: https://doi.org/10.5281/zenodo.25537711
 
 > Obianom, E. N., Qaqos, N., Abdullahi, S. I., Ng, G. A., & Li, X.
 > Wave masking enhances electrocardiogram reconstruction with linear
