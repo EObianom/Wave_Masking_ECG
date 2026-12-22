@@ -179,7 +179,7 @@ machine, one all-data wmlr run took about 5 hours, while tdlr at
 original tdlr/wm_tdlr work used 1 iteration per batch, so that is
 the default here.
 
-All-data training times on the author's computer (Dell Pro Max 16,
+All-data training times on the author's computer (
 Intel Core Ultra 7 265H, 32 GB RAM, Windows; training is CPU-only,
 the GPU is not used):
 
