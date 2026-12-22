@@ -25,9 +25,9 @@ The original work used `'sigmoid'` for `wmlr` and `'zero'` for
 `wm_tdlr`. `tdlr` does not use `reform_mode`.
 
 It would be important to note that the original research found that tdlr and
-wm_tdlr does not perform significantly better than wmlr analytically. However, wmlr shows a
+wm_tdlr do not perform significantly better than wmlr statistically. However, wmlr shows a
 better visual reconstruction. That said, all methods have been reproduced in this repository
-for research and analysis purpose and can be used as pleased within the license constraints.
+for research and analysis purposes and can be used as pleased within the license constraints.
 
 ## Installation
 
