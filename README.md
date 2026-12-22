@@ -4,12 +4,8 @@ Python implementation of wave masking and linear regression for
 reconstructing missing precordial ECG leads. From leads **I, II and V3**
 it reconstructs **V1, V2, V4, V5 and V6**.
 
-If you use this code, please cite the main paper:
-
-> Obianom, E. N., Qaqos, N., Abdullahi, S. I., Ng, G. A., & Li, X.
-> Wave masking enhances electrocardiogram reconstruction with linear
-> regression. *Scientific Reports* 15, 43158 (2025).
-> https://doi.org/10.1038/s41598-025-27196-2
+What to cite depends on what you use — the trained models, the
+code, or the dataset. See [How to cite](#how-to-cite) below.
 
 ## The three methods
 
@@ -138,23 +134,22 @@ conditions, in randomised order. `data/sample_exams.csv` lists the 50
 demo patients, chosen from patients outside those 10,000.
 
 Open `scripts/train_large_wmlr.py`, point `zenodo_dir` at your Zenodo
-folder, and run it:
+folder, set `method` (`'wmlr'`, `'tdlr'` or `'wm_tdlr'`) and
+`reform_mode` at the top, and run it:
 
 ```bash
 python scripts/train_large_wmlr.py
 ```
 
-As committed, the script trains five models one after another —
-`wmlr` with `'sigmoid'`, `'zero'` and `'base'` padding, then `tdlr`,
-then `wm_tdlr` with `'zero'` — and saves each one to `weights/` as
+It trains the one model you chose and saves it to `weights/` as
 `model_coefficients_for_<method>_<reform_mode>_all_data.npz`, with its
-training settings stored inside the file. Delete or comment out any
-section you do not want. Patients are streamed one batch at a time,
+training settings stored inside the file. Run it again with a
+different `method` or `reform_mode` for each model you want.
+Patients are streamed one batch at a time,
 so the full dataset is never loaded into memory at once, but training
-on 10,000 patients still takes a long time — expect hours, not
-minutes, especially for `tdlr` and `wm_tdlr`.
-
-See [`data/README.md`](data/README.md) for more on the data files.
+on 10,000 patients still takes a long time — expect hours for
+`wmlr`, much less for `tdlr` and `wm_tdlr` at their default
+settings, as explained below.
 
 ### Training settings and runtime
 
@@ -194,7 +189,7 @@ The base padding mode is slower because the baseline is extracted
 and used for every section. Times will vary with hardware; the
 relative ordering is the useful part for planning a run: wmlr
 takes longest overall because of its 100 iterations per batch,
-even though each wmlr batch is small.
+even though it has only 6 features.
 
 Changing these settings changes the trained coefficients. If you
 change them, your weights will differ from the published models
@@ -210,10 +205,13 @@ Other differences from the original work to be aware of:
   used MATLAB's `resample`. The two are not numerically identical.
 - Filtering and FPT annotation use the Python ecgdeli-py port
   where the original work used MATLAB ECGdeli.
-- In wm_tdlr, reform_mode is a user choice. The original work used
-  'zero', since the 2025 conference paper found no significant 
-  difference between padding methods. wmlr defaults to 'sigmoid', 
-  as its padding shape more closely resembles the surrounding signal.
+- In wm_tdlr, `reform_mode` is a user choice. The original work
+  used `'zero'`, since the 2025 conference paper found no
+  significant difference between padding methods. wmlr defaults
+  to `'sigmoid'`, as its padding shape more closely resembles
+  the surrounding signal.
+
+See [`data/README.md`](data/README.md) for more on the data files.
 
 ## Repository layout
 
@@ -232,7 +230,6 @@ outputs/            created when you run the scripts
 1. Obianom, E., Ng, G. A., & Li, X. Enhancing 12-Lead ECG
    Reconstruction with Comprehensive Component Parts as Input.
    *Journal of Electrocardiology*, vol. 85, pp. 18–19, 2024.
-   https://doi.org/10.1016/j.jelectrocard.2024.06.036
 
 2. Obianom, E. N., Ng, G. A., & Li, X. The Potential of Wave Masking
    in 12-Lead Electrocardiogram Reconstruction.
@@ -250,15 +247,13 @@ outputs/            created when you run the scripts
    *Computing in Cardiology*, vol. 52, 2025.
    https://doi.org/10.22489/CinC.2025.145
 
-The wave delineation in this code deviates slightly from the original
-as it uses
+Wave delineation uses
 [`xdandys/ecgdeli-py`](https://github.com/xdandys/ecgdeli-py), the
 Python port of the ECGdeli MATLAB toolbox:
 
 > Pilia, N., Nagel, C., Lenis, G., Becker, S., Dössel, O., & Loewe, A.
 > ECGdeli — An open source ECG delineation toolbox for MATLAB.
 > *SoftwareX*, 13, 100639 (2021).
-> https://doi.org/10.1016/j.softx.2020.100639
 
 ## How to cite
 
