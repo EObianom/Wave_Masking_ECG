@@ -54,9 +54,9 @@ def test_time_delay_shapes():
 
 def test_time_delay_any_number_of_leads():
     ecg = synthetic_ecg()
-    x, _ = time_delay_ecg(ecg, source_leads=(0, 1))
+    x, _ = time_delay_ecg(ecg, input_leads=(0, 1))
     assert x.shape == (4900, 200)
-    x, _ = time_delay_ecg(ecg, source_leads=(0, 1, 2, 8, 9))
+    x, _ = time_delay_ecg(ecg, input_leads=(0, 1, 2, 8, 9))
     assert x.shape == (4900, 500)
 
 
