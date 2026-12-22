@@ -117,7 +117,7 @@ x_test, y_test = prepare_patient(ecg, method, reform_mode,
 y_pred = regressor.predict(x_test)
 
 plot_reconstruction(y_test, y_pred, lead=2, start=1000, stop=3000)
-plt.title(f"{example_file} - {label}, lead V1, true vs reconstructed")
+plt.title(f"{example_file} - {label}, lead V4, true vs reconstructed")
 plt.show()
 
 # %%
