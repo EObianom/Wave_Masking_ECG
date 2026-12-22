@@ -19,6 +19,7 @@ keywords:
   - ECG reconstruction
   - delineation
   - ecgdeli
+doi: "10.5281/zenodo.25537711"
 references:
   - type: article
     title: "Wave masking enhances electrocardiogram reconstruction with linear regression"
