@@ -79,7 +79,7 @@ def prepare_patient(ecg, method, reform_mode, source_leads,
 
     elif method == 'tdlr':
         # Window the history of leads I, II, V3: 4900 x 300
-        return time_delay_ecg(filtered_ecg, source_leads=source_leads,
+        return time_delay_ecg(filtered_ecg, input_leads=source_leads,
                               outputs=outputs, time_step=time_step)
 
     elif method == 'wm_tdlr':
@@ -90,7 +90,7 @@ def prepare_patient(ecg, method, reform_mode, source_leads,
         result = extract_baseline_fpt(filtered_ecg, input_leads=source_leads)
         masked = reform_ecg(result, reform_mode,
                             source_leads=source_leads)      # 5000 x 15
-        return time_delay_ecg(masked, source_leads=tuple(inputs),
+        return time_delay_ecg(masked, input_leads=tuple(inputs),
                             outputs=tuple(outputs), time_step=time_step)
 
     else:

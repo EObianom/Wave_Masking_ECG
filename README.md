@@ -156,6 +156,65 @@ minutes, especially for `tdlr` and `wm_tdlr`.
 
 See [`data/README.md`](data/README.md) for more on the data files.
 
+### Training settings and runtime
+
+The three methods were not trained with identical settings in the
+original work, and the defaults in `scripts/train_large_wmlr.py`
+keep those original settings:
+
+| Method  | Features | Batch size | Epochs | Iterations per batch |
+|---------|----------|------------|--------|----------------------|
+| wmlr    | 6        | 500        | 3      | 100                  |
+| tdlr    | 300      | 10         | 2      | 1                    |
+| wm_tdlr | 600      | 10         | 2      | 1                    |
+
+"Iterations per batch" (`max_iter_per_batch`) is how many times
+each batch is refitted before moving to the next batch. wmlr has
+only 6 features, so 100 iterations per batch is affordable. tdlr
+and wm_tdlr have 300 and 600 features; at 100 iterations per batch
+they take roughly 50-100x longer to fit than wmlr (on the author's
+machine, one all-data wmlr run took about 5 hours, while tdlr at
+100 iterations per batch was on course for about 18 hours). The
+original tdlr/wm_tdlr work used 1 iteration per batch, so that is
+the default here.
+
+All-data training times on the author's computer (Dell Pro Max 16,
+Intel Core Ultra 7 265H, 32 GB RAM, Windows; training is CPU-only,
+the GPU is not used):
+
+| Model              | Training time |
+|--------------------|---------------|
+| wmlr, sigmoid      | about 5 h 38 min |
+| wmlr, zero         | about 5 h 38 min |
+| wmlr, base         | about 6 h 30 min |
+| tdlr               | about 18 min |
+| wm_tdlr, zero      | <!-- fill in after the run --> |
+
+The base padding mode is slower because the baseline is extracted
+and used for every section. Times will vary with hardware; the
+relative ordering is the useful part for planning a run: wmlr
+takes longest overall because of its 100 iterations per batch,
+even though each wmlr batch is small.
+
+Changing these settings changes the trained coefficients. If you
+change them, your weights will differ from the published models
+even on the same data. The settings used are saved inside each
+`.npz` weights file (`epochs`, `batch_size`,
+`max_iter_per_batch`), so a saved model always records how it was
+trained.
+
+Other differences from the original work to be aware of:
+
+- Resampling from 400 Hz to 500 Hz uses
+  `scipy.signal.resample_poly`, where the original MATLAB work
+  used MATLAB's `resample`. The two are not numerically identical.
+- Filtering and FPT annotation use the Python ecgdeli-py port
+  where the original work used MATLAB ECGdeli.
+- In wm_tdlr, reform_mode is a user choice. The original work used
+  'zero', since the 2025 conference paper found no significant 
+  difference between padding methods. wmlr defaults to 'sigmoid', 
+  as its padding shape more closely resembles the surrounding signal.
+
 ## Repository layout
 
 ```
