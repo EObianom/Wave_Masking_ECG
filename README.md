@@ -188,7 +188,7 @@ the GPU is not used):
 | wmlr, zero         | about 5 h 38 min |
 | wmlr, base         | about 6 h 30 min |
 | tdlr               | about 18 min |
-| wm_tdlr, zero      | <!-- fill in after the run --> |
+| wm_tdlr, zero      | about 44 min |
 
 The base padding mode is slower because the baseline is extracted
 and used for every section. Times will vary with hardware; the
@@ -262,24 +262,27 @@ Python port of the ECGdeli MATLAB toolbox:
 
 ## How to cite
 
-If you use this code or the trained models, please cite the
-Scientific Reports paper:
+To cite this repository, you can use the "Cite this repository" button on
+the repository page, which reads [`CITATION.cff`](CITATION.cff).
+
+If you use this code or the trained models, please cite both the
+Scientific Reports paper and the 2025 conference paper.
 
 > Obianom, E. N., Qaqos, N., Abdullahi, S. I., Ng, G. A., & Li, X.
 > Wave masking enhances electrocardiogram reconstruction with linear
 > regression. *Scientific Reports* 15, 43158 (2025).
 > https://doi.org/10.1038/s41598-025-27196-2
 
-> Obianom, E. N., Qaqos, N., Jasim, A. M., Abdullahi, S. I., Feng, F.,
-> Ng, G. A., & Li, X. Wave Masking: Effect of Padding Techniques on
-> the Reconstruction of Electrocardiogram.
+> Obianom, E. N., Qaqos, N., Jasim, A. M., Abdullahi, S. I.,
+> Feng, F., Ng, G. A., & Li, X. Wave Masking: Effect of Padding
+> Techniques on the Reconstruction of Electrocardiogram.
 > *Computing in Cardiology*, vol. 52, 2025.
 > https://doi.org/10.22489/CinC.2025.145
 
 ```bibtex
 @article{obianom2025wavemasking,
   author  = {Obianom, Ekenedirichukwu N. and Qaqos, Noor and
-             Abdullahi, Sani I. and Ng, G. Andre and Li, Xin},
+             Abdullahi, Shamsu Idris and Ng, G. Andre and Li, Xin},
   title   = {Wave masking enhances electrocardiogram reconstruction
              with linear regression},
   journal = {Scientific Reports},
@@ -288,17 +291,40 @@ Scientific Reports paper:
   year    = {2025},
   doi     = {10.1038/s41598-025-27196-2}
 }
+
+@inproceedings{obianom2025padding,
+  author    = {Obianom, Ekenedirichukwu N. and Qaqos, Noor and
+               Jasim, A. M. and Abdullahi, Shamsu Idris and Feng, F. and
+               Ng, G. Andre and Li, Xin},
+  title     = {Wave Masking: Effect of Padding Techniques on the
+               Reconstruction of Electrocardiogram},
+  booktitle = {Computing in Cardiology},
+  volume    = {52},
+  year      = {2025},
+  doi       = {10.22489/CinC.2025.145}
+}
 ```
 
-GitHub also reads [`CITATION.cff`](CITATION.cff) in this repository -
-use the "Cite this repository" button on the repository page.
+Please cite as follows, depending on what you use:
 
-The data comes from CODE-15%, hosted on Zenodo. If you use the
-dataset, cite it as well:
+- **If you use the trained models**, also cite the dataset they
+  were trained on. The data come from CODE-15%, hosted on Zenodo:
 
-> Ribeiro, A. H. et al. CODE-15%: a large scale annotated dataset of
-> 12-lead ECGs. Zenodo, 2021.
-> https://doi.org/10.5281/zenodo.4916206
+  > Ribeiro, A. H. et al. CODE-15%: a large scale annotated dataset
+  > of 12-lead ECGs. Zenodo, 2021.
+  > https://doi.org/10.5281/zenodo.4916206
+
+- **If you use the code**, also cite ECGdeli. Wave delineation is 
+  done by ecgdeli-py, the Python port of the
+  ECGdeli MATLAB toolbox, available at
+  https://github.com/xdandys/ecgdeli-py :
+
+  > Pilia, N., Nagel, C., Lenis, G., Becker, S., Dössel, O., &
+  > Loewe, A. ECGdeli — An open source ECG delineation toolbox for
+  > MATLAB. *SoftwareX*, 13, 100639 (2021).
+
+- **If you use the CODE-15% dataset itself**, cite Ribeiro et al.
+  above, as its licence requires attribution.
 
 ## License
 
