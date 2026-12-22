@@ -133,12 +133,12 @@ files and keep them together in one folder **outside** this repository.
 conditions, in randomised order. `data/sample_exams.csv` lists the 50
 demo patients, chosen from patients outside those 10,000.
 
-Open `scripts/train_large_wmlr.py`, point `zenodo_dir` at your Zenodo
+Open `scripts/train_large_lr.py`, point `zenodo_dir` at your Zenodo
 folder, set `method` (`'wmlr'`, `'tdlr'` or `'wm_tdlr'`) and
 `reform_mode` at the top, and run it:
 
 ```bash
-python scripts/train_large_wmlr.py
+python scripts/train_large_lr.py
 ```
 
 It trains the one model you chose and saves it to `weights/` as
@@ -154,7 +154,7 @@ settings, as explained below.
 ### Training settings and runtime
 
 The three methods were not trained with identical settings in the
-original work, and the defaults in `scripts/train_large_wmlr.py`
+original work, and the defaults in `scripts/train_large_lr.py`
 keep those original settings:
 
 | Method  | Features | Batch size | Epochs | Iterations per batch |
