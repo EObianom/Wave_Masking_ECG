@@ -3,7 +3,7 @@
 Python implementation of wave masking and linear regression for
 reconstructing missing precordial ECG leads. From leads **I, II and V3**
 it reconstructs **V1, V2, V4, V5 and V6**.
-
+![alt text](output.png)
 What to cite depends on what you use — the trained models, the
 code, or the dataset. See [How to cite](#how-to-cite) below.
 

@@ -35,7 +35,7 @@ input_dir = REPO_ROOT / "data" / "sample"
 # Which saved model to test. The method, reform_mode and
 # time_step are read from inside the file, so the test
 # always matches how the model was trained.
-model_file = output_dir / "model_coefficients_for_wmlr_sigmoid.npz"
+model_file = output_dir / "weights" / "model_coefficients_for_wmlr_sigmoid_all_data.npz"
 
 test_start = 0.8
 test_finish = 1.0
@@ -109,13 +109,15 @@ with pd.ExcelWriter(output_dir / f"Test_results_for_{label}.xlsx") as writer:
 
 
 # %% Plot one of the results
-example_file = test_set[0]
+example_file = test_set[7]
 ecg = load_hdf5(input_dir / example_file)
 x_test, y_test = prepare_patient(ecg, method, reform_mode,
                                  tuple(wave_masked_leads), inputs,
                                  outputs, time_step)
 y_pred = regressor.predict(x_test)
 
-plot_reconstruction(y_test, y_pred, lead=4, start=1000, stop=3000)
-plt.title(f"{example_file} - {label}, lead V6, true vs reconstructed")
+plot_reconstruction(y_test, y_pred, lead=2, start=1000, stop=3000)
+plt.title(f"{example_file} - {label}, lead V1, true vs reconstructed")
 plt.show()
+
+# %%
