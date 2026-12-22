@@ -219,7 +219,7 @@ See [`data/README.md`](data/README.md) for more on the data files.
 src/wave_masking/   loading, filtering, baseline/FPT extraction,
                     wave masking, time-delay preparation, plotting
 src/model/          training, testing and analysis (correlation, RMSE)
-scripts/            train_test_lr.py, test_lr.py, train_large_wmlr.py
+scripts/            train_test_lr.py, test_lr.py, train_large_lr.py
 data/               demo sample and the exam lists
 weights/            models trained on all 10,000 patients
 outputs/            created when you run the scripts
