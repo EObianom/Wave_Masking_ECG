@@ -1,12 +1,17 @@
 cff-version: 1.2.0
 title: "Wave Masking for Electrocardiogram (ECG) Reconstruction"
-message: "If you use this software in your research, please cite our Scientific Reports and Computing in Cardiology papers below."
+message: >-
+  If you use the code, please cite this repository, the 2025
+  Computing in Cardiology padding paper and ECGdeli. If you use
+  the trained models, please cite the Scientific Reports paper,
+  the 2025 conference paper and the CODE-15% dataset. See
+  "How to cite" in the README.
 type: software
 authors:
   - family-names: "Obianom"
     given-names: "Ekenedirichukwu N."
 license: GPL-3.0-or-later
-repository-code: "https://github.com<your-username>/wave-masking-ecg"
+repository-code: "https://github.com/EObianom/Wave_Masking_ECG"
 keywords:
   - ECG
   - electrocardiogram
@@ -14,27 +19,25 @@ keywords:
   - ECG reconstruction
   - delineation
   - ecgdeli
-preferred-citation:
-  type: article
-  title: "Wave masking enhances electrocardiogram reconstruction with linear regression"
-  authors:
-    - family-names: "Obianom"
-      given-names: "Ekenedirichukwu N."
-    - family-names: "Qaqos"
-      given-names: "Noor"
-    - family-names: "Abdullahi"
-      given-names: "Shamsu Idris"
-    - family-names: "Ng"
-      given-names: "G. André"
-    - family-names: "Li"
-      given-names: "Xin"
-  journal: "Scientific Reports"
-  volume: 15
-  issue: 1
-  start: 43158
-  year: 2025
-  doi: "10.1038/s41598-025-27196-2"
 references:
+  - type: article
+    title: "Wave masking enhances electrocardiogram reconstruction with linear regression"
+    authors:
+      - family-names: "Obianom"
+        given-names: "Ekenedirichukwu N."
+      - family-names: "Qaqos"
+        given-names: "Noor"
+      - family-names: "Abdullahi"
+        given-names: "Shamsu Idris"
+      - family-names: "Ng"
+        given-names: "G. André"
+      - family-names: "Li"
+        given-names: "Xin"
+    journal: "Scientific Reports"
+    volume: 15
+    start: 43158
+    year: 2025
+    doi: "10.1038/s41598-025-27196-2"
   - type: conference-paper
     title: "Wave Masking: Effect of Padding Techniques on the Reconstruction of Electrocardiogram"
     authors:
@@ -56,3 +59,43 @@ references:
     volume: 52
     year: 2025
     doi: "10.22489/CinC.2025.145"
+  - type: article
+    title: "ECGdeli — An open source ECG delineation toolbox for MATLAB"
+    authors:
+      - family-names: "Pilia"
+        given-names: "Nicolas"
+      - family-names: "Nagel"
+        given-names: "Claudia"
+      - family-names: "Lenis"
+        given-names: "Gustavo"
+      - family-names: "Becker"
+        given-names: "Silvia"
+      - family-names: "Dössel"
+        given-names: "Olaf"
+      - family-names: "Loewe"
+        given-names: "Axel"
+    journal: "SoftwareX"
+    volume: 13
+    start: 100639
+    year: 2021
+    doi: "10.1016/j.softx.2021.100639"
+    url: "https://github.com/xdandys/ecgdeli-py"
+  - type: dataset
+    title: "CODE-15%: a large scale annotated dataset of 12-lead ECGs"
+    authors:
+      - family-names: "Ribeiro"
+        given-names: "Antônio H."
+      - family-names: "Paixão"
+        given-names: "Gabriela M. M."
+      - family-names: "Lima"
+        given-names: "Emilly M."
+      - family-names: "Ribeiro"
+        given-names: "Manoel Horta"
+      - family-names: "Pinto Filho"
+        given-names: "Marcelo Martins"
+      - family-names: "Schön"
+        given-names: "Thomas B."
+      - family-names: "Ribeiro"
+        given-names: "Antônio Luiz Pinho"
+    year: 2021
+    doi: "10.5281/zenodo.4916206"
