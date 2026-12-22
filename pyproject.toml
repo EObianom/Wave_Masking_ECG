@@ -7,7 +7,7 @@ name = "wave-masking-ecg"
 version = "1.0.0"
 description = "Wave masking preprocessing and linear regression framework for 12-lead ECG reconstruction"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "GPL-3.0-or-later" }
 authors = [
     { name = "Ekenedirichukwu N. Obianom" }
@@ -25,7 +25,19 @@ classifiers = [
 ]
 
 dependencies = [
-    
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "h5py",
+    "pandas",
+    "openpyxl",
+    "matplotlib",
+    "ecgdeli @ git+https://github.com/xdandys/ecgdeli-py.git",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest",
 ]
 
 [tool.setuptools.packages.find]
