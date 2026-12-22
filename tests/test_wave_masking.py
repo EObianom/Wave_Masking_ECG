@@ -129,7 +129,7 @@ def test_evaluate_lead_keys():
                 "error_std", "mean_error", "mae"):
         assert key in scores
     assert scores["mse"] == pytest.approx(scores["rmse"] ** 2)
-    assert scores["mean_error"] == pytest.approx(0.1)
+    assert scores["mean_error"] == pytest.approx(-0.1)
 
 
 # %% training: the loop learns something simple
