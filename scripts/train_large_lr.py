@@ -11,7 +11,7 @@ from model.training import get_coefficients, train_from_zenodo
 REPO_ROOT = Path(__file__).resolve().parents[1] if "__file__" in globals() else Path.cwd()
 output_dir = REPO_ROOT / "weights"
 output_dir.mkdir(parents=True, exist_ok=True)
-zenodo_dir = Path("D:/PhD Period/Database/code 15%")
+zenodo_dir = Path("<Your path to the Zenodo CODE-15% folder>")
 randomised_csv = REPO_ROOT / "data" / "randomised_exams.csv"
 
 # Choose the model: 'wmlr', 'tdlr' or 'wm_tdlr'
