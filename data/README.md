@@ -39,6 +39,6 @@ loaded into memory at once.
 
 ## Regenerating the demo sample
 
-With the Zenodo files downloaded, run `scripts/extract_sample.py`. It
+With the Zenodo files downloaded, run `data/extract_sample.py`. It
 reads `data/sample_exams.csv`, extracts each exam, and writes
 `data/sample/<exam_id>.h5` in the format above.
